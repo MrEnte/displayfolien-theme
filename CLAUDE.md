@@ -123,8 +123,6 @@ Vorlage `scripts/produkte_beispiel.csv`. Am 07.12.2026 im Store getestet (2 Upda
 8. Testbestellung (Bogus Gateway), Bestellbestätigung, Übergabe an Produktion per Shopify Flow
 
 ## Offene Punkte
-- Displayausführungen `beifahrer-display` und `beifahrer-display-1` (Ferrari SF90 Stradale/Spider, angelegt 15.11.2026,
-  ohne BEISPIELDATEN-Hinweis, `passform_bestaetigt = true`, ohne Produkt) – Herkunft/Zweck mit dem Inhaber klären.
 - Zwei Vorlagen `product.json` und `product.displayfolie.json` sind doppelt. Später Testprodukte auf die
   Standardvorlage umstellen und `product.displayfolie.json` entfernen (Store-Mutation, nach Rückfrage).
 - Fahrzeugauswahl auf Kollektionsseiten: `snippets/vehicle-selector-data.liquid` nutzt `{% paginate %}`, das den
