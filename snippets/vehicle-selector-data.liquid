@@ -31,7 +31,32 @@
     umstellen.
   - Jeder Eintrag löst 3 Referenzen auf (Baureihe, Modell, Marke). Bei sehr vielen
     Einträgen steigt die Renderzeit der Seite; auch das spricht ab ~200 Einträgen für a).
+
+  PRODUKT-ZUORDNUNG (productUrl):
+  - Die Verknüpfung Display → Produkt wird aus dem Produkt-Metafeld custom.kompatible_displays
+    abgeleitet (das per CSV-Import gepflegt wird), NICHT aus dem Metaobject-Feld "produkt".
+    So gibt es nur eine Stelle, an der die Zuordnung gepflegt wird.
+  - Gelesen werden die im Onlineshop veröffentlichten Produkte (collections.all), max. 250
+    (Seite 1, gleiche ?page=-Einschränkung wie oben). Ab ca. 200 Produkten umbauen.
+  - Verweisen mehrere Produkte auf dasselbe Display, gewinnt das zuletzt gelesene.
 {%- endcomment -%}
+
+{%- liquid
+  # Zuordnung als String ",<display-handle>><produkt-url>," – Handles enthalten weder "," noch ">".
+  assign product_map = ','
+-%}
+{%- paginate collections.all.products by 250 -%}
+  {%- for map_product in collections.all.products -%}
+    {%- for map_display in map_product.metafields.custom.kompatible_displays.value -%}
+      {%- assign product_map = product_map
+        | append: map_display.system.handle
+        | append: '>'
+        | append: map_product.url
+        | append: ','
+      -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endpaginate -%}
 
 {%- liquid
   assign first_entry = true
@@ -58,7 +83,11 @@
       assign first_entry = false
 
       assign image = display.bild.value
-      assign product = display.produkt.value
+      assign product_url = null
+      assign map_key = ',' | append: display.system.handle | append: '>'
+      if product_map contains map_key
+        assign product_url = product_map | split: map_key | last | split: ',' | first
+      endif
     -%}
     {
     "id": {{ display.system.handle | json }},
@@ -66,7 +95,7 @@
     "hint": {{ display.erkennungshinweis.value | default: '' | json }},
     "image": {% if image != blank %}{{ image | image_url: width: 480 | json }}{% else %}null{% endif %},
     "imageAlt": {% if image != blank %}{{ image.alt | default: display.name.value | json }}{% else %}null{% endif %},
-    "productUrl": {% if product != blank %}{{ product.url | json }}{% else %}null{% endif %},
+    "productUrl": {% if product_url != blank %}{{ product_url | json }}{% else %}null{% endif %},
     "series": {
     "id": {{ series.system.handle | json }},
     "name": {{ series.name.value | json }},
