@@ -50,9 +50,11 @@ Alle Definitionen mit Storefront-Zugriff `PUBLIC_READ`, Anzeigename = Feld `name
 | `fahrzeug_marke` | name (Text, Pflicht), logo (Bild) |
 | `fahrzeug_modell` | name (Pflicht), marke → fahrzeug_marke (Pflicht) |
 | `fahrzeug_baureihe` | name (Pflicht), modell → fahrzeug_modell (Pflicht), baujahr_von (Ganzzahl, Pflicht), baujahr_bis (Ganzzahl, leer = bis heute) |
-| `display_ausfuehrung` | name (Pflicht), baureihe → fahrzeug_baureihe (Pflicht), erkennungshinweis (mehrzeilig), bild (Bild), passform_bestaetigt (Boolean), produkt (Produkt-Referenz) |
+| `display_ausfuehrung` | name (Pflicht), baureihe → fahrzeug_baureihe (Pflicht), erkennungshinweis (mehrzeilig), bild (Bild), passform_bestaetigt (Boolean), produkt (Produkt-Referenz, **wird nicht mehr genutzt**, s. u.) |
 
 Produkt-Metafeld: `custom.kompatible_displays` = Liste von `display_ausfuehrung` (angeheftet).
+Die Zuordnung Display ↔ Produkt wird **nur** dort gepflegt (Produkt-CSV). Die Fahrzeugauswahl leitet den Produktlink
+daraus ab (`snippets/vehicle-selector-data.liquid`); das Metaobject-Feld `produkt` wird ignoriert.
 
 Im Shop nur Displayausführungen anzeigen, bei denen `passform_bestaetigt = true` ist.
 Passformdaten müssen vom Inhaber bestätigt sein. Einträge mit „BEISPIELDATEN“ im Erkennungshinweis sind ungeprüfte Testdaten.
@@ -61,18 +63,38 @@ Passformdaten müssen vom Inhaber bestätigt sein. Einträge mit „BEISPIELDATE
 Diese BEISPIELDATEN-Displays stehen seit 15.11.2026 vorübergehend auf `passform_bestaetigt = true`:
 - `vw-golf-8-10-navi-discover-pro` (VW Golf 8, 10" Navi Discover Pro)
 - `tesla-model-3-highland-15-4-zentraldisplay` (Tesla Model 3 Highland, 15,4" Zentraldisplay)
+- `bmw-3er-g20-10-25-zentraldisplay` (BMW 3er G20, 10,25" Zentraldisplay) – seit 07.12.2026, per `fahrzeuge_import.py`
+
+Ebenfalls per Skript-Test am 07.12.2026 angelegt (BEISPIELDATEN, unbestätigt): Baureihe `vw-golf-8-5` (Golf 8.5, ab 2024)
+mit Display `vw-golf-8-5-12-9-infotainment`.
 
 **Testprodukte** (angelegt mit `scripts/testprodukte_setup.py`, Tag `TESTPRODUKT`, Preise sind Platzhalter):
 - `displayschutzfolie-vw-golf-8-10-navi-discover-pro` ↔ Display `vw-golf-8-10-navi-discover-pro`
 - `displayschutzfolie-tesla-model-3-highland-15-4-zentraldisplay` ↔ Display `tesla-model-3-highland-15-4-zentraldisplay`
+- `displayschutzfolie-bmw-3er-g20-10-25-zentraldisplay` ↔ Display `bmw-3er-g20-10-25-zentraldisplay` (am 07.12.2026
+  per CSV-Import angelegt; Display unbestätigt, keine Bilder, Vorlage `product.json`)
 - Ein Produkt pro Displayausführung; Optionen „Oberfläche“ (Klar/Matt) × „Lieferumfang“ (Einzelfolie/Montage-Set),
   Lagerbestand nicht geführt (Fertigung auf Bestellung), SKU-Schema `DF-<FAHRZEUG>-<DISPLAY>-<KL|MT>-<EF|SET>`.
+
+## Produktpflege per CSV
+Nativer CSV-Import im Admin (Produkte → Importieren), Anleitung für den Inhaber in `scripts/CSV-ANLEITUNG.md`,
+Vorlage `scripts/produkte_beispiel.csv`. Am 07.12.2026 im Store getestet (2 Updates, 1 Neuanlage):
+- `custom.kompatible_displays` lässt sich per CSV setzen, Wert = **Handles** der Displayausführungen, getrennt mit `; `.
+- Bei Updates bleiben weggelassene Spalten erhalten (Bilder, Variantenbilder, `templateSuffix`, Varianten-IDs blieben gleich).
+- Shopify nutzt neue Spaltennamen (`URL handle`, `Description`, `SKU`, `Price`, …).
+- Es gibt **keine Spalte für die Produktvorlage**: per CSV neu angelegte Produkte bekommen `product.json`.
+  Deshalb ist `templates/product.json` eine Kopie von `product.displayfolie.json` (Displayfolien-Layout).
+- **Fahrzeugdaten** (Metaobjects) gehen nicht per Shopify-CSV. Dafür `scripts/fahrzeuge_import.py` mit
+  `scripts/fahrzeuge.csv` (eine Zeile pro Display): `--export` holt den Stand aus dem Shop, ohne Flag = Probelauf,
+  `--ausfuehren` schreibt. Legt an/ändert, löscht nie. Marke/Modell/Baureihe werden über den Namen gefunden.
+- Neu angelegte Produkte werden in allen Vertriebskanälen veröffentlicht (auch Point of Sale, Shop).
 
 ## Theme-Konventionen
 - Eigene Übersetzungsschlüssel nur in `locales/de(.schema).json` und `locales/en.default(.schema).json`;
   die übrigen Locales bleiben identisch mit upstream. `MatchingTranslations` ist dafür in `.theme-check.yml` deaktiviert.
 - Fahrzeugauswahl: `sections/vehicle-selector.liquid`, `snippets/vehicle-selector-data.liquid`, `assets/vehicle-selector.js`.
-- Produktseite: Template `templates/product.displayfolie.json` (Produkte mit `templateSuffix = displayfolie`).
+- Produktseite: Template `templates/product.displayfolie.json` (Produkte mit `templateSuffix = displayfolie`);
+  `templates/product.json` ist inhaltlich identisch (für per CSV angelegte Produkte) – Änderungen in beiden machen.
   Eigene Blöcke: `blocks/product-compatibility.liquid` (liest `custom.kompatible_displays`, nur bestätigte Passform),
   `blocks/product-delivery-scope.liquid` + `assets/product-delivery-scope.js` (Text je nach Variante Einzelfolie/Set).
   Lieferzeit, Montagehinweise und Video sind Horizon-Standardblöcke (Text, Akkordeon, Video) im Template.
@@ -101,6 +123,10 @@ Diese BEISPIELDATEN-Displays stehen seit 15.11.2026 vorübergehend auf `passform
 8. Testbestellung (Bogus Gateway), Bestellbestätigung, Übergabe an Produktion per Shopify Flow
 
 ## Offene Punkte
+- Displayausführungen `beifahrer-display` und `beifahrer-display-1` (Ferrari SF90 Stradale/Spider, angelegt 15.11.2026,
+  ohne BEISPIELDATEN-Hinweis, `passform_bestaetigt = true`, ohne Produkt) – Herkunft/Zweck mit dem Inhaber klären.
+- Zwei Vorlagen `product.json` und `product.displayfolie.json` sind doppelt. Später Testprodukte auf die
+  Standardvorlage umstellen und `product.displayfolie.json` entfernen (Store-Mutation, nach Rückfrage).
 - Fahrzeugauswahl auf Kollektionsseiten: `snippets/vehicle-selector-data.liquid` nutzt `{% paginate %}`, das den
   URL-Parameter `?page=` mitliest. Auf Kollektionsseiten ab Seite 2 wäre die Fahrzeugliste deshalb leer/unvollständig.
   Vor dem Einsatz dort Daten anders laden (z. B. per JS über Section Rendering API oder Storefront API).
