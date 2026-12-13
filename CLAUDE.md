@@ -131,6 +131,9 @@ Vorlage `scripts/produkte_beispiel.csv`. Am 07.12.2026 im Store getestet (2 Upda
 - Shopify Flow „Übergabe an Produktion“: Auslöser **Bestellung bezahlt** → Tag `Produktion` + interne E-Mail
   (Vorlage `docs/flow/produktion-email.html`). Empfänger im Prototyp = Entwickler. Flow-Variablen müssen exakt
   Admin-API-Feldern entsprechen (kein `.size`). Der `.flow`-Export liegt nur lokal (enthält die Empfänger-Adresse).
+- Shop-Grundeinstellungen (13.12.2026): Shop-Name „Displayfolien“, Preisformat „14,90 €“, Kontaktseite `/pages/kontakt`
+  (Vorlage `contact`), Hauptmenü (Fahrzeug finden, Alle Displayfolien, Kontakt), Footer-Menü (Suche, Kontakt,
+  Widerrufsrecht, Versand & Lieferung, AGB, Datenschutz, Impressum → `/policies/…`), Versandtarif „Standardversand DHL“.
 - Getestet mit 4 Testbestellungen (Fahrzeugauswahl → Kauf, 2 Positionen/Gratisversand, abgelehnte Karte, Flow).
 
 ## Übergabe an den Inhaber
@@ -139,17 +142,15 @@ Vorlage `scripts/produkte_beispiel.csv`. Am 07.12.2026 im Store getestet (2 Upda
   Checkliste `docs/UEBERGABE-ZAHLUNGEN.md`. Weitere Übergabe-Dokumente ebenfalls in `docs/` (per `.shopifyignore` ausgeschlossen).
 
 ## Offene Punkte
+- Rechtstexte und Impressum sind ENTWÜRFE mit Platzhaltern in eckigen Klammern – vor dem Launch echte Angaben des
+  Inhabers eintragen und rechtlich prüfen lassen.
 - Zwei Vorlagen `product.json` und `product.displayfolie.json` sind doppelt. Später Testprodukte auf die
   Standardvorlage umstellen und `product.displayfolie.json` entfernen (Store-Mutation, nach Rückfrage).
 - Fahrzeugauswahl auf Kollektionsseiten: `snippets/vehicle-selector-data.liquid` nutzt `{% paginate %}`, das den
   URL-Parameter `?page=` mitliest. Auf Kollektionsseiten ab Seite 2 wäre die Fahrzeugliste deshalb leer/unvollständig.
   Vor dem Einsatz dort Daten anders laden (z. B. per JS über Section Rendering API oder Storefront API).
 - Liquid liest max. 250 Displayausführungen (inkl. unbestätigter). Ab ca. 200 Einträgen auf Nachladen per JS umbauen.
-- Kontaktseite `/pages/kontakt` im Admin anlegen (wird von der Fahrzeugauswahl verlinkt).
 - Testwerte `passform_bestaetigt = true` und Testprodukte (siehe oben) vor dem Launch zurücksetzen bzw. ersetzen.
 - Produktseite: Texte für Lieferzeit, Lieferumfang und Montage sind Platzhalter im Template. Die Testprodukte haben je
   6 generierte Platzhalterbilder (gelbes Label „PLATZHALTER“, Variantenbilder Klar/Matt) – vor dem Launch durch echte
   Fotos ersetzen. Montagevideo fehlt noch (Video-Block zeigt bis dahin einen Platzhalter).
-- Navigationsmenüs (Main menu/Footer menu: „Home“, „Catalog“, „Contact“, „Search“) und Shop-Name sind noch englisch bzw.
-  „displayfolien-shop“ – im Admin unter Inhalte → Menüs bzw. Einstellungen anpassen. Preisformat „€14,90“ → „14,90 €“
-  unter Einstellungen → Allgemein → Währungsformat.
