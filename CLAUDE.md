@@ -120,9 +120,21 @@ Vorlage `scripts/produkte_beispiel.csv`. Am 07.12.2026 im Store getestet (2 Upda
 5. ✅ Fahrzeugauswahl (Eigenbau im Theme)
 6. ✅ Produktseiten-Template: Bilder, Kompatibilität, Lieferumfang, Montagehinweise/Video, Lieferzeit
 7. ✅ Varianten: matt/klar × Einzelfolie/Set (Testprodukte, siehe oben)
-8. Testbestellung (Bogus Gateway), Bestellbestätigung, Übergabe an Produktion per Shopify Flow
+8. ✅ Testbestellung (Bogus Gateway), Bestellbestätigung, Übergabe an Produktion per Shopify Flow
+
+## Bestellung & Produktion (eingerichtet 13.12.2026, im Admin)
+- Zahlung: nur „(for testing) Bogus Gateway“ (Karte `1` = ok, `2` = abgelehnt). Shopify Payments bleibt aus.
+- Versand Deutschland (Platzhalter): Standardversand 2,90 € bis 29,99 €, kostenlos ab 30 €.
+- Rechtstexte (Widerruf, AGB, Datenschutz, Versand, Impressum) aus Shopify-Vorlagen, als „ENTWURF“ markiert.
+- Bestellbestätigung: E-Mail-Branding (Logo, Akzent `#2F6BFF`) + Hinweisbox „So geht es weiter“ nach
+  `<p>{{ email_body }}</p>`; Quelltext in `docs/benachrichtigungen/bestellbestaetigung-hinweis.html`.
+- Shopify Flow „Übergabe an Produktion“: Auslöser **Bestellung bezahlt** → Tag `Produktion` + interne E-Mail
+  (Vorlage `docs/flow/produktion-email.html`). Empfänger im Prototyp = Entwickler. Flow-Variablen müssen exakt
+  Admin-API-Feldern entsprechen (kein `.size`). Der `.flow`-Export liegt nur lokal (enthält die Empfänger-Adresse).
+- Getestet mit 4 Testbestellungen (Fahrzeugauswahl → Kauf, 2 Positionen/Gratisversand, abgelehnte Karte, Flow).
 
 ## Übergabe an den Inhaber
+- Flow-Empfänger und Shop-E-Mail auf Adressen des Inhabers umstellen; Testbestellungen archivieren.
 - Zahlungsarten (Shopify Payments, PayPal, Klarna, Vorkasse) richtet der Inhaber **nach** der Übertragung ein:
   Checkliste `docs/UEBERGABE-ZAHLUNGEN.md`. Weitere Übergabe-Dokumente ebenfalls in `docs/` (per `.shopifyignore` ausgeschlossen).
 

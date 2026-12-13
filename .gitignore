@@ -1,2 +1,7 @@
 .idea/
 .env
+
+# Windows-Metadaten beim Kopieren aus dem Explorer
+*:Zone.Identifier
+# Flow-Exporte enthalten die Empfänger-E-Mail (signiert, nicht anonymisierbar) – nur lokal aufbewahren
+docs/flow/*.flow

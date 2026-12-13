@@ -1,0 +1,22 @@
+<!--
+  Zusatzblock für die Shopify-Benachrichtigung „Bestellbestätigung“
+  (Einstellungen → Benachrichtigungen → Kundenbenachrichtigungen → Bestellbestätigung → Code bearbeiten).
+  Direkt NACH der Zeile  <p>{{ email_body }}</p>  einfügen.
+  Texte sind Platzhalter (Lieferzeit wie auf der Produktseite) – vor dem Launch prüfen.
+-->
+<table class="row" style="margin-top: 20px;">
+  <tr>
+    <td style="background: #E8EEFF; border-left: 4px solid #2F6BFF; border-radius: 6px; padding: 16px 18px;">
+      <p style="margin: 0 0 8px; font-weight: 600; color: #0B1222;">So geht es weiter</p>
+      <p style="margin: 0 0 6px; color: #0B1222;">
+        Deine Displayschutzfolie wird jetzt passgenau für dich zugeschnitten.
+        Die Fertigung dauert 1–2 Werktage, danach geht deine Bestellung mit DHL auf den Weg
+        (2–3 Werktage innerhalb Deutschlands). Sobald sie verschickt ist, bekommst du eine E-Mail mit der Sendungsverfolgung.
+      </p>
+      <p style="margin: 0; color: #0B1222;">
+        Fragen zu Passform oder Montage? Antworte einfach auf diese E-Mail oder schreib uns an
+        <a href="mailto:{{ shop.email }}" style="color: #2F6BFF;">{{ shop.email }}</a>.
+      </p>
+    </td>
+  </tr>
+</table>

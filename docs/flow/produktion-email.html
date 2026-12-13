@@ -1,0 +1,35 @@
+<!--
+  Shopify Flow – Workflow „Übergabe an Produktion“
+  Auslöser:  Bestellung bezahlt (Order paid)
+  Aktion 1:  Bestellungs-Tags hinzufügen → Produktion
+  Aktion 2:  Interne E-Mail senden
+             An:       Produktions-E-Mail (im Prototyp: Entwickler; nach Übergabe: Inhaber/Produktion)
+             Betreff:  Fertigungsauftrag {{order.name}}
+             (Hinweis: Flow kennt kein „.size“ an Listen – Variablen müssen exakt Feldern des Admin-API-Schemas entsprechen)
+             Nachricht: alles unterhalb dieses Kommentars
+-->
+<p><strong>Neuer Fertigungsauftrag {{order.name}}</strong><br>
+Bestellt am {{order.createdAt | date: "%d.%m.%Y um %H:%M Uhr"}}</p>
+
+<p><strong>Zu fertigen:</strong></p>
+<ul>
+{% for lineItems_item in order.lineItems %}
+  <li>
+    <strong>{{lineItems_item.quantity}} ×</strong> {{lineItems_item.title}}<br>
+    Variante: {{lineItems_item.variantTitle}}<br>
+    SKU: {{lineItems_item.sku}}
+  </li>
+{% endfor %}
+</ul>
+
+<p><strong>Versand an:</strong><br>
+{{order.shippingAddress.name}}<br>
+{{order.shippingAddress.address1}} {{order.shippingAddress.address2}}<br>
+{{order.shippingAddress.zip}} {{order.shippingAddress.city}}<br>
+{{order.shippingAddress.country}}</p>
+
+{% if order.note != blank %}
+<p><strong>Hinweis des Kunden:</strong><br>{{order.note}}</p>
+{% endif %}
+
+<p><a href="https://admin.shopify.com/store/displayfolien-shop-b6zvvgf1/orders/{{order.legacyResourceId}}">Bestellung im Admin öffnen</a></p>
