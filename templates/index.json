@@ -14,25 +14,19 @@
       "name": "t:vehicle_selector.name",
       "settings": {
         "style": "hero",
-        "heading_tag": "h1",
         "eyebrow": "Passgenaue Displayschutzfolien",
         "heading": "Schütze dein Infotainment-Display – millimetergenau.",
+        "heading_tag": "h1",
         "subheading": "Wähle dein Fahrzeug und dein Display. Wir zeigen dir die Folie, die exakt passt – klar oder matt, einzeln oder als Montage-Set.",
         "trust_points": "Passform geprüft\nBlasenfreie Montage\nVersand in 48 h",
         "show_visual": true,
-        "contact_url": "shopify://pages/contact",
+        "contact_url": "shopify://pages/kontakt",
         "padding-block-start": 120,
         "padding-block-end": 80
       }
     },
     "usp_bar": {
       "type": "feature-cards",
-      "settings": {
-        "layout": "usp",
-        "tone": "white",
-        "padding-block-start": 28,
-        "padding-block-end": 28
-      },
       "blocks": {
         "item_1": {
           "type": "feature",
@@ -72,19 +66,16 @@
         "item_2",
         "item_3",
         "item_4"
-      ]
+      ],
+      "settings": {
+        "layout": "usp",
+        "tone": "white",
+        "padding-block-start": 28,
+        "padding-block-end": 28
+      }
     },
     "how_it_works": {
       "type": "feature-cards",
-      "settings": {
-        "layout": "steps",
-        "tone": "default",
-        "eyebrow": "So einfach geht's",
-        "heading": "In drei Schritten zum perfekten Schutz",
-        "intro": "Keine Zuschneiderei, kein Rätselraten: Du wählst dein Display, wir liefern die passende Folie.",
-        "padding-block-start": 56,
-        "padding-block-end": 72
-      },
       "blocks": {
         "item_1": {
           "type": "feature",
@@ -112,19 +103,19 @@
         "item_1",
         "item_2",
         "item_3"
-      ]
+      ],
+      "settings": {
+        "layout": "steps",
+        "tone": "default",
+        "eyebrow": "So einfach geht's",
+        "heading": "In drei Schritten zum perfekten Schutz",
+        "intro": "Keine Zuschneiderei, kein Rätselraten: Du wählst dein Display, wir liefern die passende Folie.",
+        "padding-block-start": 56,
+        "padding-block-end": 72
+      }
     },
     "clear_vs_matte": {
       "type": "feature-cards",
-      "settings": {
-        "layout": "cards",
-        "tone": "dark",
-        "eyebrow": "Klar oder matt?",
-        "heading": "Die richtige Oberfläche für dein Display",
-        "intro": "Beide Varianten schützen zuverlässig – der Unterschied liegt in der Optik.",
-        "padding-block-start": 80,
-        "padding-block-end": 80
-      },
       "blocks": {
         "item_1": {
           "type": "feature",
@@ -139,9 +130,9 @@
           "settings": {
             "icon": "sun",
             "badge": "Beliebt",
-            "highlight": true,
             "title": "Matt",
-            "text": "<ul><li>Reduziert Spiegelungen deutlich</li><li>Weniger sichtbare Fingerabdrücke</li><li>Angenehm griffige Oberfläche</li></ul>"
+            "text": "<ul><li>Reduziert Spiegelungen deutlich</li><li>Weniger sichtbare Fingerabdrücke</li><li>Angenehm griffige Oberfläche</li></ul>",
+            "highlight": true
           }
         },
         "item_3": {
@@ -157,19 +148,19 @@
         "item_1",
         "item_2",
         "item_3"
-      ]
+      ],
+      "settings": {
+        "layout": "cards",
+        "tone": "dark",
+        "eyebrow": "Klar oder matt?",
+        "heading": "Die richtige Oberfläche für dein Display",
+        "intro": "Beide Varianten schützen zuverlässig – der Unterschied liegt in der Optik.",
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
     },
     "faq": {
       "type": "faq",
-      "settings": {
-        "eyebrow": "FAQ",
-        "heading": "Häufige Fragen",
-        "intro": "<p>Deine Frage ist nicht dabei? <a href=\"/pages/kontakt\" title=\"Kontakt\">Schreib uns</a>.</p>",
-        "open_first": true,
-        "tone": "white",
-        "padding-block-start": 80,
-        "padding-block-end": 80
-      },
       "blocks": {
         "q_1": {
           "type": "question",
@@ -213,7 +204,16 @@
         "q_3",
         "q_4",
         "q_5"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Häufige Fragen",
+        "intro": "<p>Deine Frage ist nicht dabei? <a href=\"/pages/kontakt\" title=\"Kontakt\">Schreib uns</a>.</p>",
+        "open_first": true,
+        "tone": "white",
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
     },
     "popular_vehicles": {
       "type": "vehicle-quicklinks",
