@@ -122,6 +122,10 @@ Vorlage `scripts/produkte_beispiel.csv`. Am 07.12.2026 im Store getestet (2 Upda
 7. ✅ Varianten: matt/klar × Einzelfolie/Set (Testprodukte, siehe oben)
 8. Testbestellung (Bogus Gateway), Bestellbestätigung, Übergabe an Produktion per Shopify Flow
 
+## Übergabe an den Inhaber
+- Zahlungsarten (Shopify Payments, PayPal, Klarna, Vorkasse) richtet der Inhaber **nach** der Übertragung ein:
+  Checkliste `docs/UEBERGABE-ZAHLUNGEN.md`. Weitere Übergabe-Dokumente ebenfalls in `docs/` (per `.shopifyignore` ausgeschlossen).
+
 ## Offene Punkte
 - Zwei Vorlagen `product.json` und `product.displayfolie.json` sind doppelt. Später Testprodukte auf die
   Standardvorlage umstellen und `product.displayfolie.json` entfernen (Store-Mutation, nach Rückfrage).
